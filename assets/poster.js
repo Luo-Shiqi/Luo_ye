@@ -644,6 +644,9 @@
       1024,
       1342
     );
+    ctx.fillStyle = COLORS.coral;
+    ctx.font = "700 10px " + MONO;
+    ctx.fillText("MADE BY LUOYE", 1024, 1364);
   }
 
   function generate(result) {

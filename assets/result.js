@@ -381,7 +381,7 @@
     $("footerCode").innerHTML =
       "SPECTRUM TWIN / v1.0<br />RESULT ID: " +
       ui.escapeHTML(result.resultCode) +
-      "<br />NO SERVER · NO TRACKING";
+      "<br />NO SERVER · NO TRACKING<br /><span class=\"credit\">MADE BY LUOYE</span>";
   }
 
   function findTag(id) {

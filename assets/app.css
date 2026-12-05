@@ -628,6 +628,13 @@ html.modal-open body {
   transition: opacity 180ms ease, transform 180ms ease;
 }
 
+.footer-meta .credit,
+.footer-code .credit {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
 .toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
