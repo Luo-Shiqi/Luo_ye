@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>答题中 · 光谱双星</title>
+    <meta name="theme-color" content="#15203a" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/app.css" />
+  </head>
+  <body class="quiz-page">
+    <div class="disclaimer-bar" role="note" aria-label="娱乐免责声明">
+      <span class="only-pill">
+        <svg class="bar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3 4.5 6v5.2c0 4.7 3.2 8.2 7.5 9.8 4.3-1.6 7.5-5.1 7.5-9.8V6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M8.6 12.1 11 14.4l4.5-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        仅供娱乐
+      </span>
+      <span>本测试仅供娱乐，结果不代表你的真实政治身份、人格或心理状态。</span>
+    </div>
+
+    <main class="quiz-shell" id="quizShell">
+      <header class="quiz-header">
+        <a class="icon-button" href="index.html" aria-label="返回首页">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <div class="quiz-brand">
+          <b>光谱双星</b>
+          <span>SPECTRUM TWIN</span>
+        </div>
+        <button class="icon-button" type="button" id="pauseBtn" aria-label="暂停并保存进度">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8.5 6v12M15.5 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="progress-wrap" aria-label="答题进度">
+        <div class="progress-copy">
+          <div class="count"><span id="quizCount">1</span><small>/ 48</small></div>
+          <div class="percent" id="quizPercent">2% · 约剩 6 分钟</div>
+        </div>
+        <div class="progress-track" id="quizTrack" role="progressbar" aria-valuemin="0" aria-valuemax="48" aria-valuenow="0">
+          <i></i>
+        </div>
+        <div class="progress-meta">
+          <span id="quizSection">第 1 组 · 日常与资源</span>
+          <span>不用想太久，第一感觉更像你</span>
+        </div>
+      </section>
+
+      <section class="question-card" id="questionCard">
+        <div class="question-top">
+          <span class="question-type"><span class="pulse"></span>观点题 · 无对错</span>
+          <span class="question-seq" id="questionSeq">Q01 / 48</span>
+        </div>
+        <h1 class="question-text" id="questionText"></h1>
+        <p class="question-hint" id="questionHint">想象一个你熟悉的场景，按第一感觉选。</p>
+        <div class="likert" id="likert" role="radiogroup" aria-label="请选择一个程度"></div>
+      </section>
+
+      <div class="quiz-bottom">
+        <div class="quiz-bottom-row">
+          <button class="back-link" type="button" id="backBtn">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            上一题
+          </button>
+          <span class="quiz-helper" id="selectionHelper">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8">
+              <path d="m5 12 4.2 4L19 6.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            选择后自动进入下一题
+          </span>
+        </div>
+        <div class="quiz-save">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7">
+            <path d="M6 3h9l4 4v14H6V3Z" stroke-linejoin="round" />
+            <path d="M9 3v6h7V3M9 16h7" stroke-linejoin="round" />
+          </svg>
+          进度只保存在本机 · 可随时暂停
+        </div>
+      </div>
+    </main>
+
+    <!-- 暂停 -->
+    <div class="pause-overlay" id="pauseOverlay" hidden>
+      <div class="pause-card">
+        <span class="eyebrow"><span class="spark"></span>PAUSE / 暂停</span>
+        <h2>先停一下？</h2>
+        <p>进度已经保存在这台设备上。下次打开首页，可以继续。</p>
+        <div class="pause-actions">
+          <button class="btn btn-primary" type="button" id="resumeQuizBtn">继续答题</button>
+          <a class="btn btn-ghost" href="index.html">保存并退出</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 计算中 -->
+    <div class="calc-overlay" id="calcOverlay" hidden>
+      <div class="calc-shell">
+        <div class="calc-top">
+          <span class="calc-brand">SPECTRUM TWIN</span>
+          <span class="calc-step">CALCULATING / 本地计算</span>
+        </div>
+        <div class="calc-orbit" aria-hidden="true">
+          <div class="calc-ring r1"></div>
+          <div class="calc-ring r2"></div>
+          <div class="calc-ring r3"></div>
+          <span class="calc-star s1"></span>
+          <span class="calc-star s2"></span>
+          <span class="calc-star s3"></span>
+          <span class="calc-core"><b id="calcPercent">0</b><small>%</small></span>
+        </div>
+        <div class="calc-copy">
+          <span class="calc-kicker">FOLDING YOUR ANSWERS</span>
+          <h1>正在折叠<br />48 个回答</h1>
+          <p>把直觉收拢成维度，再让维度去找最接近的两颗星。</p>
+        </div>
+        <div class="calc-log">
+          <div class="calc-line done"><span class="calc-check">✓</span><span>题目计分与反向题校正</span><em>DONE</em></div>
+          <div class="calc-line done"><span class="calc-check">✓</span><span>12 个维度标准化</span><em>DONE</em></div>
+          <div class="calc-line active"><span class="calc-spinner"></span><span>加权余弦相似度匹配</span><em id="calcLog">RUN</em></div>
+          <div class="calc-line"><span class="calc-dash"></span><span>双主标签距离检查</span><em>WAIT</em></div>
+        </div>
+        <div class="calc-bottom">
+          <div class="calc-progress"><i id="calcBar"></i></div>
+          <p>所有计算都在这台设备上完成 · 请别关掉页面</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data/config.js"></script>
+    <script src="data/dimensions.js"></script>
+    <script src="data/questions.js"></script>
+    <script src="data/tags.js"></script>
+    <script src="assets/core.js"></script>
+    <script src="assets/ui.js"></script>
+    <script src="assets/quiz.js"></script>
+  </body>
+</html>

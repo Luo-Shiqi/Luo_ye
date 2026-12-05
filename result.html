@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>你的思想双星 · 光谱双星</title>
+    <meta name="theme-color" content="#15203a" />
+    <meta property="og:title" content="你的思想双星 · 光谱双星" />
+    <meta property="og:description" content="双主标签、副标签、12 维雷达图和可分享海报。仅供娱乐。" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/app.css" />
+  </head>
+  <body class="result-page">
+    <div class="disclaimer-bar" role="note" aria-label="娱乐免责声明">
+      <span class="only-pill">
+        <svg class="bar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3 4.5 6v5.2c0 4.7 3.2 8.2 7.5 9.8 4.3-1.6 7.5-5.1 7.5-9.8V6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M8.6 12.1 11 14.4l4.5-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        仅供娱乐
+      </span>
+      <span>本测试仅供娱乐，结果不代表你的真实政治身份、人格或心理状态。</span>
+    </div>
+
+    <header class="result-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-word">
+          <span class="brand-cn">光谱双星</span>
+          <span class="brand-en">SPECTRUM TWIN</span>
+        </span>
+      </a>
+      <div class="result-header-actions">
+        <button class="btn btn-ghost btn-small" type="button" id="retestBtn">重测</button>
+        <button class="btn btn-yellow btn-small" type="button" id="posterBtn">
+          保存海报
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="result-main" id="resultMain">
+      <section class="result-hero">
+        <div class="result-hero-copy">
+          <span class="eyebrow">
+            <svg class="spark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.8c.5 5.2 6 10.7 11.2 11.2-5.2.5-10.7 6-11.2 11.2C11.5 20 6 14.5.8 14 6 13.5 11.5 8 12 2.8Z" fill="currentColor" />
+            </svg>
+            OBSERVATION COMPLETE · 仅此一次的回答
+          </span>
+          <h1>你的<br /><em>思想双星</em></h1>
+          <p class="result-hero-sub">
+            两个标签，不是两个你。它们只是这次回答里最亮的两颗星，
+            刚好一个负责“向哪里走”，一个负责“怎么走”。
+          </p>
+          <div class="result-hero-tags">
+            <span class="hero-chip"><span class="dot"></span>12 维已计算</span>
+            <span class="hero-chip"><span class="dot"></span>浏览器本地完成</span>
+            <span class="hero-chip important">非政治身份认定</span>
+          </div>
+          <p class="result-disclaimer-mini" id="heroDisclaimer">
+            现实思想谱系标签仅作中性的类型参考，仅供娱乐，不是你的政治身份。
+            虚构/亚文化标签会单独标注，不与现实标签混排。
+          </p>
+          <div class="low-signal-note" id="lowSignalNote" hidden></div>
+        </div>
+
+        <div class="dual-stage" id="dualStage">
+          <div class="dual-connector">×<small>共生</small></div>
+        </div>
+      </section>
+
+      <div class="result-tagline">
+        <span class="tagline-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.8c.5 5.2 6 10.7 11.2 11.2-5.2.5-10.7 6-11.2 11.2C11.5 20 6 14.5.8 14 6 13.5 11.5 8 12 2.8Z" fill="currentColor" />
+          </svg>
+        </span>
+        <div id="taglineText"></div>
+      </div>
+
+      <div class="result-layout">
+        <section class="result-section reasons">
+          <div class="section-head">
+            <div>
+              <span class="section-label"><span class="sq"></span>WHY THESE TWO</span>
+              <h2>为什么是这两颗星</h2>
+              <p>取贡献最大的维度。百分比只表示这次回答的模式相似度。</p>
+            </div>
+            <span class="section-side-note">TOP<br />DIMENSIONS</span>
+          </div>
+          <div class="reason-list" id="reasons"></div>
+        </section>
+
+        <section class="result-section radar">
+          <div class="section-head">
+            <div>
+              <span class="section-label"><span class="sq"></span>YOUR SPECTRUM</span>
+              <h2>12 维倾向</h2>
+              <p>越靠外 = 该倾向越明显。没有“高分更好”这回事。</p>
+            </div>
+            <span class="section-side-note">0—100<br />NEUTRAL</span>
+          </div>
+          <div class="radar-card">
+            <div class="radar-wrap"><svg class="radar-svg" id="resultRadar"></svg></div>
+            <div class="radar-legend">
+              <span class="legend-item"><span class="legend-swatch"></span>你的回答</span>
+              <span class="legend-item"><span class="legend-swatch axis"></span>中性刻度</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="result-section badges">
+          <div class="section-head">
+            <div>
+              <span class="section-label"><span class="sq"></span>SUPPORTING TAGS</span>
+              <h2>副标签徽章墙</h2>
+              <p>只收录超过阈值的标签，不强凑。2–6 枚都正常；点击徽章看说明。</p>
+            </div>
+            <span class="section-side-note" id="secondaryCount">0 TAGS</span>
+          </div>
+          <div class="badge-wall" id="badgeWall"></div>
+          <p class="badge-legend">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" stroke-dasharray="3 3" />
+              <path d="M12 8v5m0 3v.1" stroke-linecap="round" />
+            </svg>
+            虚线边框 = 虚构/亚文化标签。标签只表示这次回答的匹配，不是对你的身份认定。
+          </p>
+        </section>
+
+        <section class="result-section dims">
+          <div class="section-head">
+            <div>
+              <span class="section-label"><span class="sq"></span>FULL BREAKDOWN</span>
+              <h2>12 维明细</h2>
+              <p>中性描述，不评分好坏。可截图保存，也可稍后重测对比。</p>
+            </div>
+          </div>
+          <div class="dimension-grid" id="dimensionGrid"></div>
+          <p class="dim-note">“高”只表示在这份问卷里更明显，不代表更正确、更成熟或更极端。</p>
+        </section>
+
+        <section class="result-section copy">
+          <div class="section-head">
+            <div>
+              <span class="section-label"><span class="sq"></span>JUST FOR FUN</span>
+              <h2>你就是这样的（大概）</h2>
+              <p>下面是娱乐化解读，不是心理诊断。觉得不准，可以笑一下再重测。</p>
+            </div>
+            <span class="section-side-note">NO SCIENCE<br />JUST VIBES</span>
+          </div>
+          <div class="copy-panel">
+            <blockquote class="copy-quote" id="copyQuote"></blockquote>
+            <div class="copy-notes" id="copyNotes"></div>
+          </div>
+        </section>
+
+        <section class="result-section profile" id="profileSection">
+          <div class="section-head" id="profileHead"></div>
+          <div id="profileBody"></div>
+        </section>
+
+        <section class="result-section share share-card">
+          <div class="share-copy">
+            <span class="section-label">SHARE YOUR ORBIT</span>
+            <h2>把双星做成一张海报</h2>
+            <p>海报包含两张主卡、雷达缩略图、副标签和固定免责声明。不会展示你的逐题答案。</p>
+            <div class="share-actions">
+              <button class="btn btn-yellow btn-small" type="button" id="openPosterBtn">生成分享海报</button>
+              <span class="share-note">3:4 · 适合朋友圈 / 小红书</span>
+            </div>
+          </div>
+          <button class="share-poster-mini" type="button" id="miniPoster" aria-label="生成分享海报">
+            <div class="poster-mini-line"></div>
+            <div class="poster-mini-title" id="miniPosterTitle">我的<br />思想双星</div>
+            <div class="poster-mini-duo"><span></span><span></span></div>
+            <div class="poster-mini-note" id="miniPosterNote"></div>
+            <div class="poster-mini-note">仅供娱乐</div>
+          </button>
+        </section>
+
+        <section class="result-section sources">
+          <div class="section-head">
+            <div>
+              <span class="section-label"><span class="sq"></span>LABEL NOTES</span>
+              <h2>标签说明与来源语境</h2>
+              <p>现实标签不戏谑化；虚构标签明确写清来源，不混排。</p>
+            </div>
+            <span class="section-side-note">READ<br />THE FINE PRINT</span>
+          </div>
+          <div class="source-list" id="sourceList"></div>
+          <div class="source-disclaimer" id="sourceDisclaimer"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="result-footer">
+      <div class="footer-rule">
+        <div class="footer-main">
+          <b id="footerResultDisclaimer"></b>
+          本测试不构成心理诊断、政治身份认定或学术测评；不对任何现实意识形态做优劣评价。
+          标签匹配只表示你的回答与某个标签的目标向量更接近，不表示你“属于”它。
+          所有计算在浏览器本地完成，不上传问卷结果。虚构/亚文化标签均有独立徽章与来源说明。
+          星座 / MBTI 映射仅娱乐化比喻，不具科学依据。
+        </div>
+        <div class="footer-code" id="footerCode"></div>
+      </div>
+    </footer>
+
+    <!-- 标签说明 -->
+    <div class="modal-backdrop" id="tagModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="tag-modal-card">
+        <button class="modal-close tag-modal-close" type="button" data-close="tagModal" aria-label="关闭">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div id="tagModalBody"></div>
+      </div>
+    </div>
+
+    <!-- 海报 -->
+    <div class="modal-backdrop" id="posterModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="poster-modal-card">
+        <div class="poster-modal-head">
+          <span>SHARE POSTER / 分享海报</span>
+          <button class="modal-close" type="button" data-close="posterModal" aria-label="关闭">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div class="poster-preview-wrap">
+          <img id="posterImage" alt="你的光谱双星分享海报" />
+        </div>
+        <div class="poster-modal-actions">
+          <button class="btn btn-primary btn-small" type="button" id="downloadPosterBtn">下载 PNG</button>
+          <button class="btn btn-ghost btn-small" type="button" id="sharePosterBtn">系统分享</button>
+          <button class="btn btn-ghost btn-small" type="button" id="copyShareBtn">复制分享文案</button>
+        </div>
+        <p class="poster-modal-note">海报底部固定印有“仅供娱乐”，导出时不会裁掉。移动端也可以长按图片保存。</p>
+      </div>
+    </div>
+
+    <!-- 重测确认 -->
+    <div class="modal-backdrop" id="confirmModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="confirm-card">
+        <span class="section-label"><span class="sq"></span>RESET</span>
+        <h2>重新测一次？</h2>
+        <p>会清空这台设备上的答题记录。已经生成的海报图片不会被删除。</p>
+        <div class="confirm-actions">
+          <button class="btn btn-primary" type="button" id="confirmRetestBtn">重新开始</button>
+          <button class="btn btn-ghost" type="button" data-close="confirmModal">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data/config.js"></script>
+    <script src="data/dimensions.js"></script>
+    <script src="data/questions.js"></script>
+    <script src="data/tags.js"></script>
+    <script src="assets/core.js"></script>
+    <script src="assets/ui.js"></script>
+    <script src="assets/radar.js"></script>
+    <script src="assets/poster.js"></script>
+    <script src="assets/result.js"></script>
+  </body>
+</html>
