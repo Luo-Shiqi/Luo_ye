@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>落叶间 · LUOYE'S LITTLE ROOM</title>
+    <meta
+      name="description"
+      content="落叶间：两扇小门，一条通向思想星图，一条通向亲密偏好的绯色星图。娱乐向测试，所有计算在本地完成。"
+    />
+    <meta name="theme-color" content="#1b1310" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/portal.css" />
+  </head>
+  <body>
+    <svg class="svg-defs" aria-hidden="true">
+      <symbol id="maple-leaf" viewBox="0 0 64 64">
+        <path
+          d="M32 4 36 18 48 11 44 25 60 29 46 36 52 51 37 44 34 61 30 44 15 51 21 36 6 29 22 25 18 11 31 18Z"
+          fill="currentColor"
+        />
+        <path d="M32 44V61" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      </symbol>
+    </svg>
+
+    <div class="leaf-layer" aria-hidden="true">
+      <span class="falling-leaf l1" style="left: 7%; animation-delay: -2s">
+        <svg viewBox="0 0 64 64"><use href="#maple-leaf" /></svg>
+      </span>
+      <span class="falling-leaf l2" style="left: 23%; animation-delay: -11s">
+        <svg viewBox="0 0 64 64"><use href="#maple-leaf" /></svg>
+      </span>
+      <span class="falling-leaf l3" style="left: 61%; animation-delay: -18s">
+        <svg viewBox="0 0 64 64"><use href="#maple-leaf" /></svg>
+      </span>
+      <span class="falling-leaf l4" style="left: 82%; animation-delay: -6s">
+        <svg viewBox="0 0 64 64"><use href="#maple-leaf" /></svg>
+      </span>
+      <span class="falling-leaf l5" style="left: 43%; animation-delay: -20s">
+        <svg viewBox="0 0 64 64"><use href="#maple-leaf" /></svg>
+      </span>
+    </div>
+
+    <div class="portal">
+      <header class="portal-header">
+        <a class="portal-brand" href="portal.html" aria-label="落叶间首页">
+          <span class="leaf-mark">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#maple-leaf" /></svg>
+          </span>
+          <span class="brand-word">
+            <span class="brand-cn">落叶间</span>
+            <span class="brand-en">LUOYE'S LITTLE ROOM</span>
+          </span>
+        </a>
+        <nav class="portal-nav" aria-label="主导航">
+          <a href="#doors">两扇门</a>
+          <a href="#about">关于小屋</a>
+          <a href="#maker">制作人</a>
+        </nav>
+        <span class="portal-status"><span class="dot"></span>NODE 02 · AUTUMN</span>
+      </header>
+
+      <section class="portal-hero">
+        <div class="portal-copy">
+          <span class="portal-kicker">A SMALL ROOM FOR STRANGE QUESTIONS</span>
+          <h1 class="portal-title">
+            <span class="line">欢迎回到</span>
+            <span class="line"><span class="accent">落叶间</span>。</span>
+          </h1>
+          <p class="portal-sub">
+            这里是一间很小的屋子，窗外有风，桌上有一盏没关的灯。
+            <strong>两条小路</strong>从门口出发：一条通向思想星图，一条通向亲密偏好的绯色星图。
+            选一扇门，或者先在窗边坐一会儿。
+          </p>
+          <div class="portal-meta">
+            <span class="portal-chip">
+              <svg class="mini-leaf" viewBox="0 0 64 64"><use href="#maple-leaf" /></svg>
+              娱乐向自我探索
+            </span>
+            <span class="portal-chip">所有计算只在本机</span>
+            <span class="portal-chip">18+ 入口有独立年龄确认</span>
+          </div>
+          <p class="portal-byline">LEAF.OS / PRIVACY = LOCAL / MADE BY LUOYE</p>
+        </div>
+
+        <div class="window-scene" aria-label="落叶间的窗景">
+          <div class="window-glow"></div>
+          <div class="window-frame">
+            <svg class="window-branch" viewBox="0 0 320 330" fill="none" aria-hidden="true">
+              <path
+                d="M-20 300C52 270 72 214 100 178C130 138 174 120 220 100C250 88 278 62 300 24"
+                stroke="#5e3b28"
+                stroke-width="7"
+                stroke-linecap="round"
+              />
+              <path
+                d="M94 184C72 158 44 143 14 136M152 146C142 118 116 98 92 88M210 108C218 78 240 58 270 46M244 88C266 92 286 86 302 72"
+                stroke="#5e3b28"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <g fill="#a94127" opacity="0.8">
+                <path d="M36 145 44 159 57 151 54 167 30 169 28 153Z" />
+                <path d="M90 90 96 106 112 101 104 116 84 112 82 98Z" />
+                <path d="M204 118 214 128 226 117 224 134 202 138 198 124Z" />
+                <path d="M276 48 286 60 298 51 293 67 272 69 270 55Z" />
+              </g>
+              <g fill="#d65a31" opacity="0.55">
+                <path d="M130 142 136 154 148 148 144 162 126 160 126 148Z" />
+                <path d="M256 92 264 102 275 94 271 108 250 110 249 98Z" />
+              </g>
+            </svg>
+            <div class="window-sill"></div>
+          </div>
+          <div class="window-note">
+            <b>LEAF.OS / NODE 02</b>
+            wind: north-by-northwest<br />
+            mode: <span class="ok">entertainment</span><br />
+            privacy: <span class="ok">local only</span><br />
+            leaves: falling slowly
+          </div>
+          <span class="window-caption">THE WINDOW / 20:17</span>
+        </div>
+      </section>
+
+      <section class="door-section" id="doors">
+        <div class="door-heading">
+          <div>
+            <span class="portal-kicker">TWO DOORS / 两扇门</span>
+            <h2>今晚，想推开哪一扇？</h2>
+            <p>两套测试是两种完全不同的房间。一个像旧印刷厂里的星图，一个像秋夜里亮着玫瑰灯的观测站。</p>
+          </div>
+          <span class="door-aside">DOOR 01 / IDEOLOGY<br />DOOR 02 / INTIMACY · 18+</span>
+        </div>
+
+        <div class="door-grid">
+          <a class="door-card door-ideology" href="ideology/index.html">
+            <div class="door-top">
+              <span class="door-index">DOOR 01 / 思想星图</span>
+              <span class="door-badge dark"><span class="badge-dot"></span>全年龄</span>
+            </div>
+            <div class="door-copy">
+              <h3 class="door-title">光谱双星</h3>
+              <p class="door-sub">48 道日常题，12 个中性维度。把你的思想倾向折成两颗星，再看看它们如何互相照亮。</p>
+              <div class="door-tags">
+                <span class="door-tag">双主标签</span>
+                <span class="door-tag">12 维雷达</span>
+                <span class="door-tag">可分享海报</span>
+              </div>
+            </div>
+            <div class="door-visual" aria-hidden="true">
+              <div class="mini-orbit"></div>
+              <div class="mini-card one"><div class="mini-line"></div><div class="mini-name">生态主义</div><div class="mini-score">86%</div></div>
+              <div class="mini-card two"><div class="mini-line"></div><div class="mini-name">秩序<br />建筑师</div><div class="mini-score">82%</div></div>
+            </div>
+            <div class="door-bottom">
+              <span class="door-cta">进入旧印刷厂 <svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              <span class="door-meta">48 题 · 约 6 分钟</span>
+            </div>
+          </a>
+
+          <a class="door-card door-intimate" href="intimate/index.html">
+            <div class="door-top">
+              <span class="door-index">DOOR 02 / 绯色星图</span>
+              <span class="door-badge rose"><span class="badge-dot"></span>18+ 成人向娱乐</span>
+            </div>
+            <div class="door-copy">
+              <h3 class="door-title">绯色星图</h3>
+              <p class="door-sub">测男生 / 测女生，两套独立问卷。用隐喻题看你的吸引光谱，再生成一张由 200+ 个词组成的大云图。</p>
+              <div class="door-tags">
+                <span class="door-tag">200+ 标签</span>
+                <span class="door-tag">偏好云图</span>
+                <span class="door-tag">非露骨</span>
+              </div>
+            </div>
+            <div class="door-visual" aria-hidden="true">
+              <div class="mini-spectrum"></div>
+              <span class="mini-spectrum-note">SPECTRUM / 06</span>
+            </div>
+            <div class="door-bottom">
+              <span class="door-cta">选男生或女生 <svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              <span class="door-meta">成人向 · 非诊断</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="note-strip" id="about">
+        <div class="note-card">
+          <span>TODAY'S NOTE / 今日小纸条</span>
+          <b>不用急着把自己解释清楚。</b>
+          <p>先选一扇门，答案可以在路上慢慢长出来。两个测试都只是娱乐向的模式匹配。</p>
+        </div>
+        <div class="note-card" id="maker">
+          <span>MAKER / 制作人</span>
+          <b>落叶 / Luoye</b>
+          <p>“落叶间”是一间收集奇怪问题的小屋。慢慢逛，别客气。</p>
+        </div>
+        <div class="note-card">
+          <span>PRIVACY / 隐私</span>
+          <b>本地计算，不上传答案</b>
+          <p>没有登录、没有服务器数据库。成人向入口只对确认年龄的人开放。</p>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <div>
+          <b>落叶间 / LUOYE'S LITTLE ROOM</b><br />
+          娱乐向自我探索空间。测试结果不构成心理诊断、性取向认定或现实性癖鉴定。<br />
+          成人向入口仅限 18 岁及以上；所有内容非露骨，所有偏好以同意与边界为前提。
+        </div>
+        <div class="footer-mono">
+          MADE BY LUOYE<br />
+          AUTUMN / NODE 02<br />
+          NO SERVER · LOCAL ONLY
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
