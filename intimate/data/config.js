@@ -3,12 +3,16 @@ window.INT = window.INT || {};
 INT.config = {
   version: "1.0.0",
   storageKey: "leaf-room-intimate-v1",
+  profileKey: "leaf-room-intimate-profiles-v1",
   ageKey: "leaf-room-age-ok",
   selfGenderKey: "leaf-room-self-gender",
 
   cloudWords: 44,
+  mobileCloudWords: 24,
   posterWords: 50,
   questionCount: 48,
+  quizLengths: [24, 36, 48],
+  defaultLength: 48,
 
   // 一级光谱的六段
   spectrumOrder: ["hetero", "bi", "pan", "homo", "ace", "explore"],

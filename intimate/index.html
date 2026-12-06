@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>绯色星图 · 亲密偏好星图</title>
-    <meta name="description" content="一个成人向、非露骨的娱乐向亲密偏好云图测试。测男生 / 测女生；所有计算在浏览器本地完成。" />
+    <meta name="description" content="一个成人向、非露骨的娱乐向亲密偏好云图测试。我是女生 / 我是男生，24–48 题；所有计算在浏览器本地完成。" />
     <meta name="theme-color" content="#21151c" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/styles.css" />
@@ -46,12 +46,12 @@
             <span class="kicker">INTIMACY SPECTRUM / 亲密偏好云图</span>
             <h1 class="start-title">你想先看<br /><em>哪一种心动</em>？</h1>
             <p class="start-sub">
-              不是给性向下定义，也不是现实性癖鉴定。用一组隐喻题，
+              不是给性向下定义，也不是现实性癖鉴定。用一组具体的场景题，
               看看你的<strong>吸引光谱和偏好云图</strong>，以及藏在细节里的萌点。
             </p>
             <div class="start-meta">
-              <span class="soft-chip">测男生 / 测女生</span>
-              <span class="soft-chip">也可以反着试</span>
+              <span class="soft-chip">女生视角 / 男生视角</span>
+              <span class="soft-chip">24–48 题</span>
               <span class="soft-chip">200 个标签</span>
               <span class="soft-chip">本地计算</span>
             </div>
@@ -68,37 +68,41 @@
         <section class="version-section">
           <div class="section-head">
             <div>
-              <span class="kicker">CHOOSE A DOOR / 选择方向</span>
-              <h2>你想测哪一边？</h2>
-              <p>两套问卷共用 12 个维度，各有 48 题。也可以故意选不是你平时会选的那一边，看看会怎样。</p>
+              <span class="kicker">CHOOSE A VIEW / 选择视角</span>
+              <h2>你是哪一种视角？</h2>
+              <p>两套问卷共用 12 个维度，但题目分别写“他”和“她”。也可以反着试，看看另一个视角会怎样；这不是身份认证。</p>
             </div>
-            <span class="section-code">MODE / M · F<br />AGE / 18+</span>
+            <span class="section-code">VIEW / 01 · 02<br />LENGTH / 24–48</span>
           </div>
 
           <div class="version-grid two">
             <button class="version-card" type="button" data-version="M">
-              <span class="version-code">M</span>
-              <span class="version-label">MALE / 男生</span>
-              <h3>测我对男生的偏好</h3>
-              <p>清冷、温柔、低音炮、游戏宅、理工男……看看哪一种男生更容易让你停下来。</p>
-              <div class="version-meta"><span>48 题 · 约 7 分钟</span><span class="version-enter">进入 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+              <span class="version-code">01</span>
+              <span class="version-label">GIRL'S VIEW / 女生视角</span>
+              <h3>我是女生</h3>
+              <p>测我对男生的偏好：他的声音、手、穿搭、保护欲，还有和他一起做的小事。</p>
+              <div class="version-meta"><span>24 / 36 / 48 题</span><span class="version-enter">进入 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
             </button>
             <button class="version-card" type="button" data-version="F">
-              <span class="version-code">F</span>
-              <span class="version-label">FEMALE / 女生</span>
-              <h3>测我对女生的偏好</h3>
-              <p>御姐、少女感、无口、腹黑、元气、飒姐……看看哪一种女生更容易让你心动。</p>
-              <div class="version-meta"><span>48 题 · 约 7 分钟</span><span class="version-enter">进入 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+              <span class="version-code">02</span>
+              <span class="version-label">BOY'S VIEW / 男生视角</span>
+              <h3>我是男生</h3>
+              <p>测我对女生的偏好：她的笑、发香、声音、独立，还有偶尔的撒娇。</p>
+              <div class="version-meta"><span>24 / 36 / 48 题</span><span class="version-enter">进入 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
             </button>
           </div>
 
+          <div class="length-row">
+            <span class="length-label">这次想答多少题？</span>
+            <button class="length-btn" type="button" data-length="24">快速 24</button>
+            <button class="length-btn" type="button" data-length="36">标准 36</button>
+            <button class="length-btn is-active" type="button" data-length="48">深度 48</button>
+            <span class="length-note">题越少越快，但准确率会低一点；默认 48 题。</span>
+          </div>
+
           <div class="self-gender">
-            <span class="self-gender-label">你的性别（可选，只用于光谱命名）：</span>
-            <button class="self-btn is-active" type="button" data-self="none">不填</button>
-            <button class="self-btn" type="button" data-self="male">男</button>
-            <button class="self-btn" type="button" data-self="female">女</button>
-            <button class="self-btn" type="button" data-self="other">其他</button>
-            <span class="self-note">不填也能测；只是第一层会显示“男性吸引 / 女性吸引”，而不是“异性 / 同性”。不收集、不上传。</span>
+            <span class="self-gender-label">也可以反着试：</span>
+            <span class="self-note">女生也可以点“我是男生”，男生也可以点“我是女生”，看看另一个视角会怎样。选的是视角，不是身份认证；不收集、不上传。</span>
           </div>
 
           <p class="start-note">
@@ -128,13 +132,13 @@
         </header>
 
         <section class="quiz-progress">
-          <div class="progress-copy"><div class="count"><span id="quizCount">1</span><small>/ 48</small></div><div class="percent" id="quizPercent">2% · 约 7 分钟</div></div>
+          <div class="progress-copy"><div class="count"><span id="quizCount">1</span><small>/ <span id="quizTotal">48</span></small></div><div class="percent" id="quizPercent">2% · 约 7 分钟</div></div>
           <div class="progress-track"><i id="quizBar"></i></div>
-          <div class="progress-meta"><span class="version-chip" id="quizVersion">MALE / 测男生</span><span id="quizSection">第 1 组 · 日常与靠近</span></div>
+          <div class="progress-meta"><span class="version-chip" id="quizVersion">女生视角 / 看男生</span><span id="quizSection">第 1 组 · 日常与靠近</span></div>
         </section>
 
         <section class="question-card" id="questionCard">
-          <div class="question-top"><span class="question-type"><span class="dot"></span>隐喻题 · 无对错</span><span class="question-seq" id="questionSeq">Q01 / 48</span></div>
+          <div class="question-top"><span class="question-type"><span class="dot"></span>场景题 · 无对错</span><span class="question-seq" id="questionSeq">Q01 / 48</span></div>
           <h1 class="question-text" id="questionText"></h1>
           <p class="question-hint" id="questionHint">想象一个你熟悉的场景，按第一感觉选。没有标准答案。</p>
           <div class="likert" id="likert" role="radiogroup" aria-label="请选择一个程度"></div>
@@ -169,10 +173,15 @@
               <h1>你的亲密偏好星图</h1>
               <p id="resultSub">不是给你贴一个标签，而是把你这次回答里冒出来的词，铺成一张云图。</p>
             </div>
-            <span class="hero-version" id="heroVersion">MALE / 测男生 · 18+ · 48 题</span>
+            <span class="hero-version" id="heroVersion">女生视角 / 看男生 · 18+ · 48 题</span>
           </div>
           <div class="spectrum-card" id="spectrumCard"></div>
         </section>
+
+        <div class="next-guide" id="nextGuide" hidden>
+          <div><b id="nextGuideTitle"></b><p id="nextGuideText"></p></div>
+          <button class="btn btn-ghost btn-small" type="button" id="nextGuideBtn"></button>
+        </div>
 
         <section class="level-section cloud-section">
           <div class="level-head">
@@ -222,6 +231,29 @@
             <div class="copy-notes" id="copyNotes"></div>
           </section>
         </div>
+
+        <section class="level-section combined-section" id="combinedSection" hidden>
+          <div class="level-head">
+            <div>
+              <span class="level-label">TWO VIEWS / 双视角合并</span>
+              <h2>把两次心动叠在一起</h2>
+              <p>不是“你同时是两种性别”，只是女生视角和男生视角的两次结果取平均。看看哪些词在两边都亮。</p>
+            </div>
+            <span class="level-code" id="combinedCount">30 WORDS<br />BLENDED</span>
+          </div>
+          <div class="cloud-card combined-card">
+            <div class="cloud-aura"></div>
+            <div class="cloud-glow"></div>
+            <span class="cloud-ghost ghost-left">重叠</span>
+            <span class="cloud-ghost ghost-right">共振</span>
+            <span class="cloud-star s1"></span><span class="cloud-star s2"></span><span class="cloud-star s3"></span><span class="cloud-star s4"></span><span class="cloud-star s5"></span><span class="cloud-star s6"></span>
+            <div class="cloud" id="combinedWords" aria-label="双视角合并词云"></div>
+            <div class="cloud-legend">
+              <span class="personality"><i></i>人物内核</span><span class="feature"><i></i>外在气质</span><span class="hobby"><i></i>生活</span><span class="moe"><i></i>萌点</span><span class="relation"><i></i>感官</span><span class="scene"><i></i>ACG</span>
+            </div>
+            <p class="cloud-note" id="combinedNote">两次视角的重合词；字号 = 平均匹配度。仅限娱乐，不构成身份判断。</p>
+          </div>
+        </section>
 
         <div class="share-card">
           <div class="share-copy"><span class="level-label">SHARE YOUR CLOUD</span><h3>把这张云图带走</h3><p>海报就是这张词云：吸引光谱 + 50 个词 + 固定免责声明。不会展示逐题答案，也不会出现露骨内容。</p><div class="share-actions"><button class="btn btn-primary btn-small" type="button" id="posterBtn2">生成云图海报</button><button class="btn btn-ghost btn-small" type="button" id="copyBtn">复制分享文案</button></div></div>
@@ -278,7 +310,7 @@
       <div class="confirm-card"><span class="level-label">RESET</span><h2>重新开始？</h2><p>会清空这台设备上的答题记录。已经生成的海报图片不会被删除。</p><div class="confirm-actions"><button class="btn btn-primary" type="button" id="confirmResetBtn">重新开始</button><button class="btn" type="button" data-close="confirmModal">取消</button></div></div>
     </div>
 
-    <div class="calc-screen" id="calcScreen" hidden><div class="calc-inner"><div class="calc-orbit"><div class="ring a"></div><div class="ring b"></div><div class="ring c"></div><div class="core"><b id="calcPercent">0</b><span>%</span></div></div><h2 class="calc-title">正在展开你的偏好云图</h2><p class="calc-sub">把 48 次直觉，折成 6 段颜色和 12 个维度。</p><div class="calc-log"><div><span>题目计分</span><b>DONE</b></div><div><span>光谱归一化</span><b>DONE</b></div><div><span>词云布局</span><b id="calcStatus">RUN</b></div></div><div class="calc-bar"><i id="calcBar"></i></div></div></div>
+    <div class="calc-screen" id="calcScreen" hidden><div class="calc-inner"><div class="calc-orbit"><div class="ring a"></div><div class="ring b"></div><div class="ring c"></div><div class="core"><b id="calcPercent">0</b><span>%</span></div></div><h2 class="calc-title">正在展开你的偏好云图</h2><p class="calc-sub" id="calcSub">把 48 次直觉，折成 6 段颜色和 12 个维度。</p><div class="calc-log"><div><span>题目计分</span><b>DONE</b></div><div><span>光谱归一化</span><b>DONE</b></div><div><span>词云布局</span><b id="calcStatus">RUN</b></div></div><div class="calc-bar"><i id="calcBar"></i></div></div></div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

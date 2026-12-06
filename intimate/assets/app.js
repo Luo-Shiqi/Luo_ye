@@ -11,7 +11,10 @@
     result: null,
     version: null,
     selfGender: "none",
+    length: C.defaultLength,
+    profiles: {},
     pendingVersion: null,
+    resumeAfterAge: false,
     posterDataUrl: null,
     locked: false,
     index: 0,
@@ -33,7 +36,19 @@
       .replaceAll('"', "&quot;");
 
   function versionLabel(v) {
-    return v === "M" ? "男生" : "女生";
+    return v === "M" ? "女生视角" : "男生视角";
+  }
+
+  function versionLong(v) {
+    return v === "M" ? "女生视角 / 看男生" : "男生视角 / 看女生";
+  }
+
+  function versionShort(v) {
+    return v === "M" ? "女生视角" : "男生视角";
+  }
+
+  function otherVersion(v) {
+    return v === "M" ? "F" : "M";
   }
 
   function openModal(id) {
@@ -75,6 +90,12 @@
     });
   }
 
+  function updateLengthButtons() {
+    document.querySelectorAll("[data-length]").forEach((btn) => {
+      btn.classList.toggle("is-active", Number(btn.dataset.length) === state.length);
+    });
+  }
+
   function renderResume() {
     const banner = $("resumeBanner");
     const p = state.progress;
@@ -92,7 +113,7 @@
     const count = core.answeredCount(p);
     $("resumeBtn").textContent = "继续";
     $("resumeText").innerHTML =
-      "<b>上次答到 " + count + "/48</b> · " + versionLabel(p.version) + "问卷 · 只保存在本机";
+      "<b>上次答到 " + count + "/" + p.order.length + "</b> · " + versionLabel(p.version) + " · 只保存在本机";
   }
 
   function openResume() {
@@ -115,6 +136,7 @@
     showView("startView");
     renderResume();
     updateSelfButtons();
+    updateLengthButtons();
   }
 
   function showQuiz() {
@@ -122,13 +144,14 @@
     state.version = state.progress.version;
     state.selfGender = state.progress.selfGender || "none";
     state.index = state.progress.index;
+    const total = state.progress.order.length;
     while (
-      state.index < 48 &&
+      state.index < total &&
       state.progress.answers[state.progress.order[state.index]]
     ) {
       state.index += 1;
     }
-    if (state.index >= 48) {
+    if (state.index >= total) {
       finishQuiz();
       return;
     }
@@ -137,8 +160,12 @@
   }
 
   function startQuiz(version) {
-    state.progress = core.createProgress(version, state.selfGender);
+    const selfGender = version === "M" ? "female" : "male";
+    state.progress = core.createProgress(version, selfGender, state.length);
     state.version = version;
+    state.selfGender = selfGender;
+    state.result = null;
+    state.posterDataUrl = null;
     core.saveProgress(state.progress);
     state.index = 0;
     showView("quizView");
@@ -151,16 +178,18 @@
       finishQuiz();
       return;
     }
+    const total = state.progress.order.length;
     const answered = core.answeredCount(state.progress);
-    const percent = Math.round((answered / 48) * 100);
+    const percent = Math.round((answered / total) * 100);
     $("quizCount").textContent = String(state.index + 1);
+    $("quizTotal").textContent = String(total);
     $("quizPercent").textContent =
-      percent + "% · 约剩 " + Math.max(1, Math.ceil((48 - state.index) / 7)) + " 分钟";
+      percent + "% · 约剩 " + Math.max(1, Math.ceil((total - state.index) / 8)) + " 分钟";
     $("quizBar").style.width = percent + "%";
     $("quizSection").textContent = core.sectionForIndex(state.index);
-    $("quizVersion").textContent =
-      (state.version === "M" ? "MALE / 测男生" : "FEMALE / 测女生");
-    $("questionSeq").textContent = "Q" + String(state.index + 1).padStart(2, "0") + " / 48";
+    $("quizVersion").textContent = versionLong(state.version);
+    $("questionSeq").textContent =
+      "Q" + String(state.index + 1).padStart(2, "0") + " / " + total;
     $("questionText").textContent = q.text;
     $("questionHint").textContent =
       q.dim === "orientation"
@@ -203,7 +232,7 @@
       state.index += 1;
       state.progress.index = state.index;
       core.saveProgress(state.progress);
-      if (state.index >= 48) finishQuiz();
+      if (state.index >= state.progress.order.length) finishQuiz();
       else renderQuestion();
     }, 220);
   }
@@ -217,14 +246,18 @@
   }
 
   function finishQuiz() {
-    state.progress.index = 48;
+    state.progress.index = state.progress.order.length;
     core.saveProgress(state.progress);
+    core.saveProfile(state.progress);
+    state.profiles = core.readProfiles();
     showCalc();
   }
 
   function showCalc() {
     const overlay = $("calcScreen");
     overlay.hidden = false;
+    $("calcSub").textContent =
+      "把 " + state.progress.order.length + " 次直觉，折成 6 段颜色和 12 个维度。";
     document.documentElement.classList.add("modal-open");
     const duration = 2100;
     const start = performance.now();
@@ -256,6 +289,8 @@
     }
     state.version = state.progress.version;
     state.selfGender = state.progress.selfGender || "none";
+    state.length = state.progress.order.length;
+    state.profiles = core.readProfiles();
     state.result = state.result || core.buildResult(state.progress);
     state.posterDataUrl = null;
     showView("resultView");
@@ -264,9 +299,9 @@
 
   function renderResult() {
     const r = state.result;
+    state.length = r.questionCount;
     $("heroVersion").textContent =
-      (r.version === "M" ? "MALE / 测男生" : "FEMALE / 测女生") +
-      " · 18+ · 48 题";
+      versionLong(r.version) + " · 18+ · " + r.questionCount + " 题";
     $("resultSub").textContent =
       "不是给你贴一个标签，而是把你这次回答里冒出来的词，铺成一张云图。";
     renderSpectrum(r);
@@ -275,6 +310,8 @@
     renderScenes(r);
     drawRadar(r.dimScores);
     renderCopy(r);
+    renderNextGuide(r);
+    renderCombined(r);
     $("miniCloud").textContent = r.cloud.slice(0, 8).map((t) => t.name).join(" · ");
     $("resultDisclaimer").textContent =
       "仅供娱乐，非诊断，非现实性癖鉴定。性取向是流动的，测试不能定义你；如有困惑请咨询专业人士。所有内容非露骨；所有标签默认描述成年人，不涉及现实未成年人性化内容。";
@@ -347,15 +384,18 @@
 
   function renderCloud(r) {
     const cloud = $("cloudWords");
+    const mobile = window.matchMedia("(max-width: 899px)").matches;
+    const list = r.cloud.slice(0, mobile ? C.mobileCloudWords : r.cloud.length);
     cloud.innerHTML = "";
-    r.cloud.forEach((tag, index) => {
+    list.forEach((tag) => {
       const el = document.createElement("button");
       el.type = "button";
       el.className = "cloud-word " + tag.group;
       el.dataset.tagId = tag.id;
-      el.style.setProperty("--size", tag.size + "px");
-      el.style.setProperty("--y", tag.y + "px");
-      el.style.setProperty("--r", tag.r + "deg");
+      const size = mobile ? Math.max(9, tag.size - 2) : tag.size;
+      el.style.setProperty("--size", size + "px");
+      el.style.setProperty("--y", (mobile ? tag.y * 0.35 : tag.y) + "px");
+      el.style.setProperty("--r", (mobile ? tag.r * 0.5 : tag.r) + "deg");
       el.textContent = tag.name;
       if (tag.source === "ACG虚构") {
         const sup = document.createElement("sup");
@@ -364,7 +404,8 @@
       }
       cloud.appendChild(el);
     });
-    $("cloudCount").innerHTML = r.cloud.length + " WORDS<br />SIZE = MATCH";
+    $("cloudCount").innerHTML =
+      list.length + " WORDS<br />" + (mobile ? "MOBILE" : "SIZE = MATCH");
   }
 
   function renderReasons(r) {
@@ -424,6 +465,79 @@
           "</p></div></div>"
       )
       .join("");
+  }
+
+  function renderNextGuide(r) {
+    const guide = $("nextGuide");
+    const other = otherVersion(r.version);
+    const both = !!(state.profiles.M && state.profiles.F);
+    if (both) {
+      $("nextGuideTitle").textContent = "两边都测完了";
+      $("nextGuideText").textContent =
+        "下面多出一张「双视角合并云图」：把女生视角和男生视角的两次结果叠在一起，看看哪些词在两边都亮。";
+      $("nextGuideBtn").textContent = "看双视角结果";
+      $("nextGuideBtn").dataset.action = "combined";
+    } else {
+      $("nextGuideTitle").textContent =
+        "你完成了「" + versionShort(r.version) + "」";
+      $("nextGuideText").textContent =
+        "要不要再测一次「" + versionShort(other) + "」？两次都完成后，会多输出一张两性视角结合的结果。";
+      $("nextGuideBtn").textContent = "再测" + versionShort(other);
+      $("nextGuideBtn").dataset.action = "other";
+    }
+    guide.hidden = false;
+  }
+
+  function renderCombined(r) {
+    const section = $("combinedSection");
+    const M = state.profiles.M;
+    const F = state.profiles.F;
+    if (!M || !F) {
+      section.hidden = true;
+      return;
+    }
+    const a = core.buildResult(M);
+    const b = core.buildResult(F);
+    const map = new Map();
+    [...a.tags, ...b.tags].forEach((tag) => {
+      const old = map.get(tag.name);
+      if (!old) {
+        map.set(tag.name, { ...tag, total: tag.score, count: 1 });
+      } else {
+        old.total += tag.score;
+        old.count += 1;
+      }
+    });
+    const merged = [...map.values()]
+      .map((tag) => ({ ...tag, score: Math.round(tag.total / tag.count) }))
+      .sort((x, y) => y.score - x.score)
+      .slice(0, 24)
+      .map((tag, index) => ({
+        ...tag,
+        size: core.sizeForRank(index),
+        y: Math.round(Math.sin(index * 1.5) * 6),
+        r: Number((Math.cos(index * 1.2) * 1.2).toFixed(1)),
+      }));
+    const cloud = $("combinedWords");
+    cloud.innerHTML = "";
+    merged.forEach((tag) => {
+      const el = document.createElement("span");
+      el.className = "cloud-word " + tag.group;
+      el.style.setProperty("--size", tag.size + "px");
+      el.style.setProperty("--y", tag.y + "px");
+      el.style.setProperty("--r", tag.r + "deg");
+      el.textContent = tag.name;
+      if (tag.source === "ACG虚构") {
+        const sup = document.createElement("sup");
+        sup.textContent = "*";
+        el.appendChild(sup);
+      }
+      cloud.appendChild(el);
+    });
+    $("combinedCount").innerHTML = merged.length + " WORDS<br />BLENDED";
+    $("combinedNote").textContent =
+      "两次视角重合词 · 字号 = 平均匹配度。不是身份判断，只是把两次回答叠在一起看。";
+    section.hidden = false;
   }
 
   function drawRadar(dimScores) {
@@ -625,6 +739,13 @@
       });
     });
 
+    document.querySelectorAll("[data-length]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.length = Number(btn.dataset.length);
+        updateLengthButtons();
+      });
+    });
+
     $("ageConfirm").addEventListener("change", () => {
       $("ageEnterBtn").disabled = !$("ageConfirm").checked;
     });
@@ -676,8 +797,10 @@
     $("resumeBtn").addEventListener("click", openResume);
     $("clearBtn").addEventListener("click", () => {
       core.clearProgress();
+      core.clearProfiles();
       state.progress = null;
       state.result = null;
+      state.profiles = {};
       renderResume();
       toast("本机进度已清除");
     });
@@ -702,12 +825,28 @@
 
     $("retestBtn").addEventListener("click", () => openModal("confirmModal"));
     $("confirmResetBtn").addEventListener("click", () => {
+      if (state.version) core.clearProfile(state.version);
       core.clearProgress();
       state.progress = null;
       state.result = null;
       state.posterDataUrl = null;
       closeModal("confirmModal");
       showStart();
+    });
+
+    $("nextGuideBtn").addEventListener("click", () => {
+      if ($("nextGuideBtn").dataset.action === "combined") {
+        $("combinedSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const other = otherVersion(state.version);
+      state.pendingVersion = other;
+      state.resumeAfterAge = false;
+      $("ageVersionLabel").textContent = versionLabel(other);
+      $("ageConfirm").checked = false;
+      $("ageEnterBtn").disabled = true;
+      openModal("ageModal");
+      setTimeout(() => $("ageConfirm").focus(), 40);
     });
 
     document.querySelectorAll("[data-close]").forEach((btn) => {
@@ -722,12 +861,15 @@
 
   function init() {
     bind();
+    state.profiles = core.readProfiles();
     const p = core.loadProgress();
     if (p) {
       state.progress = p;
       state.version = p.version;
       state.selfGender = p.selfGender || "none";
+      state.length = p.order.length;
       updateSelfButtons();
+      updateLengthButtons();
       if (core.isComplete(p) && core.ageConfirmed()) {
         showResult();
         return;

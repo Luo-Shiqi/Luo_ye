@@ -343,7 +343,7 @@
       color: "#f6d9d5",
       align: "center",
     });
-    text(ctx, result.version === "M" ? "MALE VERSION / 48 Q" : "FEMALE VERSION / 48 Q", 1030, 96, {
+    text(ctx, result.version === "M" ? "GIRL'S VIEW / " + (result.questionCount || 48) + " Q" : "BOY'S VIEW / " + (result.questionCount || 48) + " Q", 1030, 96, {
       font: "7px " + MONO,
       color: "#9e808b",
       align: "right",

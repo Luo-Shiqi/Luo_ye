@@ -79,6 +79,30 @@
     );
   }
 
+  function getQuestionSet(version, length) {
+    const all = getQuestions(version);
+    const total = C.quizLengths.includes(Number(length)) ? Number(length) : 48;
+    if (total === 48) return all;
+    const orientation = all.filter((q) => q.dim === "orientation");
+    const core = all.filter(
+      (q) => q.version === "both" && q.dim !== "orientation"
+    );
+    const specific = all.filter((q) => q.version === version);
+    if (total === 36) {
+      return core.concat(orientation, specific.slice(0, 6));
+    }
+    // 24 题：12 个维度各留一道正向核心题 + 6 道光谱 + 6 道版本题
+    const onePerDim = [];
+    const seen = new Set();
+    core.forEach((q) => {
+      if (!q.reverse && !seen.has(q.dim)) {
+        seen.add(q.dim);
+        onePerDim.push(q);
+      }
+    });
+    return onePerDim.concat(orientation, specific.slice(0, 6));
+  }
+
   function validateData() {
     const errors = [];
     if (dims.length !== 12) errors.push("维度不是 12 个");
@@ -88,7 +112,12 @@
 
     ["M", "F"].forEach((version) => {
       const qs = getQuestions(version);
-      if (qs.length !== 48) errors.push(version + " 问卷不是 48 题：" + qs.length);
+      if (qs.length !== 48) errors.push(version + " 完整问卷不是 48 题：" + qs.length);
+      [24, 36, 48].forEach((length) => {
+        if (getQuestionSet(version, length).length !== length) {
+          errors.push(version + " 的 " + length + " 题模式数量不对");
+        }
+      });
       const orientation = qs.filter((q) => q.dim === "orientation");
       if (orientation.length !== 6) errors.push(version + " 光谱题不是 6 题");
       const ids = new Set();
@@ -127,7 +156,11 @@
       const data = JSON.parse(raw);
       if (!data || !["M", "F"].includes(data.version)) return null;
       if (!data.answers || !Array.isArray(data.order)) return null;
-      const allowed = new Set(getQuestions(data.version).map((q) => q.id));
+      const total = [24, 36, 48].includes(Number(data.length))
+        ? Number(data.length)
+        : data.order.length;
+      if (![24, 36, 48].includes(total)) return null;
+      const allowed = new Set(getQuestionSet(data.version, total).map((q) => q.id));
       const answers = {};
       Object.entries(data.answers).forEach(([id, value]) => {
         if (allowed.has(id) && Number.isInteger(value) && value >= 1 && value <= 5) {
@@ -135,13 +168,14 @@
         }
       });
       const order = data.order.filter((id) => allowed.has(id));
-      if (order.length !== 48) return null;
+      if (order.length !== total) return null;
       return {
         version: data.version,
         selfGender: data.selfGender || "none",
+        length: total,
         order,
         answers,
-        index: clamp(Number(data.index) || 0, 0, 48),
+        index: clamp(Number(data.index) || 0, 0, total),
         updatedAt: data.updatedAt || null,
       };
     } catch {
@@ -165,6 +199,7 @@
     const payload = JSON.stringify({
       version: progress.version,
       selfGender: progress.selfGender || "none",
+      length: progress.order.length,
       order: progress.order,
       answers: progress.answers,
       index: progress.index,
@@ -189,11 +224,72 @@
     });
   }
 
-  function createProgress(version, selfGender) {
+  function readProfiles() {
+    try {
+      const raw = localStorage.getItem(C.profileKey);
+      const data = raw ? JSON.parse(raw) : {};
+      const out = {};
+      ["M", "F"].forEach((v) => {
+        const p = parseProgress(JSON.stringify(data[v] || {}));
+        if (p && isComplete(p)) out[v] = p;
+      });
+      return out;
+    } catch {
+      return {};
+    }
+  }
+
+  function saveProfile(progress) {
+    try {
+      const profiles = readProfiles();
+      profiles[progress.version] = parseProgress(JSON.stringify(progress));
+      const payload = {};
+      Object.entries(profiles).forEach(([v, p]) => {
+        if (!p) return;
+        payload[v] = {
+          version: p.version,
+          selfGender: p.selfGender,
+          length: p.order.length,
+          order: p.order,
+          answers: p.answers,
+          index: p.order.length,
+          updatedAt: new Date().toISOString(),
+        };
+      });
+      localStorage.setItem(C.profileKey, JSON.stringify(payload));
+      return payload;
+    } catch {
+      return null;
+    }
+  }
+
+  function clearProfile(version) {
+    try {
+      const profiles = readProfiles();
+      delete profiles[version];
+      localStorage.setItem(C.profileKey, JSON.stringify(profiles));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function clearProfiles() {
+    try {
+      localStorage.removeItem(C.profileKey);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function createProgress(version, selfGender, length) {
+    const total = C.quizLengths.includes(Number(length))
+      ? Number(length)
+      : C.defaultLength;
+    const qs = getQuestionSet(version, total);
     return {
       version,
       selfGender: selfGender || "none",
-      order: shuffle(getQuestions(version).map((q) => q.id)),
+      order: shuffle(qs.map((q) => q.id)),
       answers: {},
       index: 0,
       updatedAt: new Date().toISOString(),
@@ -205,7 +301,7 @@
   }
 
   function isComplete(progress) {
-    return answeredCount(progress) === 48;
+    return answeredCount(progress) === (progress?.order?.length || 0);
   }
 
   function getQuestionAt(progress, index) {
@@ -454,6 +550,7 @@
     return {
       version: progress.version,
       selfGender: progress.selfGender,
+      questionCount: progress.order.length,
       dimScores,
       spectrum,
       tags,
@@ -529,9 +626,14 @@
     validateData,
     getTags,
     getQuestions,
+    getQuestionSet,
     loadProgress,
     saveProgress,
     clearProgress,
+    readProfiles,
+    saveProfile,
+    clearProfile,
+    clearProfiles,
     createProgress,
     answeredCount,
     isComplete,
@@ -541,6 +643,7 @@
     computeDimensions,
     computeOrientation,
     buildResult,
+    sizeForRank,
     getTagDetail,
     sectionForIndex,
     scoreAnswer,
