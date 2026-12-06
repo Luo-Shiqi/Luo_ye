@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>绯色星图 · 亲密偏好星图</title>
+    <meta name="description" content="一个成人向、非露骨的娱乐向亲密偏好云图测试。我是女生 / 我是男生，24–48 题；所有计算在浏览器本地完成。" />
+    <meta name="theme-color" content="#21151c" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/app.css" />
+  </head>
+  <body class="app-page">
+    <div class="disclaimer-bar" role="note" aria-label="娱乐免责声明">
+      <span class="only-pill">仅供娱乐</span>
+      <span>本测试仅供娱乐，结果不代表你的真实性取向、性癖、人格或心理状态。</span>
+    </div>
+
+    <!-- ========================= START ========================= -->
+    <section class="view" id="startView">
+      <div class="start-shell">
+        <header class="intimate-header">
+          <a class="intimate-brand" href="../index.html">
+            <span class="intimate-mark" aria-hidden="true"></span>
+            <span class="brand-word">
+              <span class="brand-cn">绯色星图</span>
+              <span class="brand-en">VELVET ORBIT / 18+</span>
+            </span>
+          </a>
+          <div class="header-actions">
+            <span class="age-pill"><b>18+</b> 成人向娱乐</span>
+            <a class="header-link" href="../index.html">← 落叶间</a>
+          </div>
+        </header>
+
+        <div class="start-resume" id="resumeBanner" hidden>
+          <span id="resumeText"></span>
+          <div class="mini-actions">
+            <button class="btn btn-primary btn-small" type="button" id="resumeBtn">继续</button>
+            <button class="btn btn-ghost btn-small" type="button" id="clearBtn">清除</button>
+          </div>
+        </div>
+
+        <section class="start-hero">
+          <div>
+            <span class="kicker">INTIMACY SPECTRUM / 亲密偏好云图</span>
+            <h1 class="start-title">你想先看<br /><em>哪一种心动</em>？</h1>
+            <p class="start-sub">
+              不是给性向下定义，也不是现实性癖鉴定。用一组具体的场景题，
+              看看你的<strong>吸引光谱和偏好云图</strong>，以及藏在细节里的萌点。
+            </p>
+            <div class="start-meta">
+              <span class="soft-chip">女生视角 / 男生视角</span>
+              <span class="soft-chip">24–48 题</span>
+              <span class="soft-chip">200 个标签</span>
+              <span class="soft-chip">本地计算</span>
+            </div>
+          </div>
+          <div class="start-art" aria-hidden="true">
+            <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+            <div class="spectrum-arc"></div>
+            <div class="core">绯色<br /><small>VELVET ORBIT</small></div>
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="art-caption">SPECTRUM / 06 · LOCAL ONLY</span>
+          </div>
+        </section>
+
+        <section class="version-section">
+          <div class="section-head">
+            <div>
+              <span class="kicker">CHOOSE A VIEW / 选择视角</span>
+              <h2>你是哪一种视角？</h2>
+              <p>两套问卷共用 12 个维度，但题目分别写“他”和“她”。也可以反着试，看看另一个视角会怎样；这不是身份认证。</p>
+            </div>
+            <span class="section-code">VIEW / 01 · 02<br />LENGTH / 24–48</span>
+          </div>
+
+          <div class="version-grid two">
+            <button class="version-card" type="button" data-version="M">
+              <span class="version-code">01</span>
+              <span class="version-label">GIRL'S VIEW / 女生视角</span>
+              <h3>我是女生</h3>
+              <p>测我对男生的偏好：他的声音、手、穿搭、保护欲，还有和他一起做的小事。</p>
+              <div class="version-meta"><span>24 / 36 / 48 题</span><span class="version-enter">进入 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+            </button>
+            <button class="version-card" type="button" data-version="F">
+              <span class="version-code">02</span>
+              <span class="version-label">BOY'S VIEW / 男生视角</span>
+              <h3>我是男生</h3>
+              <p>测我对女生的偏好：她的笑、发香、声音、独立，还有偶尔的撒娇。</p>
+              <div class="version-meta"><span>24 / 36 / 48 题</span><span class="version-enter">进入 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+            </button>
+          </div>
+
+          <div class="length-row">
+            <span class="length-label">这次想答多少题？</span>
+            <button class="length-btn" type="button" data-length="24">快速 24</button>
+            <button class="length-btn" type="button" data-length="36">标准 36</button>
+            <button class="length-btn is-active" type="button" data-length="48">深度 48</button>
+            <span class="length-note">题越少越快，但准确率会低一点；默认 48 题。</span>
+          </div>
+
+          <div class="self-gender">
+            <span class="self-gender-label">也可以反着试：</span>
+            <span class="self-note">女生也可以点“我是男生”，男生也可以点“我是女生”，看看另一个视角会怎样。选的是视角，不是身份认证；不收集、不上传。</span>
+          </div>
+
+          <p class="start-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" /><path d="M12 8v4.5m0 2.5v.1" stroke-linecap="round" /></svg>
+            所有标签都是审美化的娱乐描述，默认描述成年人，不生成露骨内容。ACG 虚构标签只讨论虚构角色审美，不涉及现实未成年人；萌点偏好≠现实取向。
+          </p>
+        </section>
+
+        <footer class="start-footer">
+          <div><b>绯色星图 / VELVET ORBIT</b><br />仅供娱乐，非诊断，非现实性癖鉴定。性取向是流动的，测试不能定义你；如有困惑请咨询专业人士。<br />所有计算在浏览器本地完成，不收集个人信息，不上传问卷结果。</div>
+          <div class="footer-mono">MADE BY LUOYE<br />NODE 02 · 18+ ENTRY<br />LOCAL ONLY</div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ========================= QUIZ ========================= -->
+    <section class="view" id="quizView" hidden>
+      <div class="quiz-shell">
+        <header class="quiz-header">
+          <a class="icon-btn back-to-start" href="#" id="quizBackHome" aria-label="返回版本选择">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+          <div class="quiz-brand"><b>绯色星图</b><span>VELVET ORBIT / 18+</span></div>
+          <button class="icon-btn" type="button" id="pauseBtn" aria-label="暂停并保存进度">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </button>
+        </header>
+
+        <section class="quiz-progress">
+          <div class="progress-copy"><div class="count"><span id="quizCount">1</span><small>/ <span id="quizTotal">48</span></small></div><div class="percent" id="quizPercent">2% · 约 7 分钟</div></div>
+          <div class="progress-track"><i id="quizBar"></i></div>
+          <div class="progress-meta"><span class="version-chip" id="quizVersion">女生视角 / 看男生</span><span id="quizSection">第 1 组 · 日常与靠近</span></div>
+        </section>
+
+        <section class="question-card" id="questionCard">
+          <div class="question-top"><span class="question-type"><span class="dot"></span>场景题 · 无对错</span><span class="question-seq" id="questionSeq">Q01 / 48</span></div>
+          <h1 class="question-text" id="questionText"></h1>
+          <p class="question-hint" id="questionHint">想象一个你熟悉的场景，按第一感觉选。没有标准答案。</p>
+          <div class="likert" id="likert" role="radiogroup" aria-label="请选择一个程度"></div>
+        </section>
+
+        <div class="quiz-bottom">
+          <div class="quiz-bottom-row">
+            <button class="quiz-back" type="button" id="backBtn"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>上一题</button>
+            <span class="quiz-helper" id="selectionHelper">选择后自动进入下一题</span>
+          </div>
+          <div class="quiz-save">进度只保存在本机 · 非露骨 · Made by Luoye</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= RESULT ========================= -->
+    <section class="view" id="resultView" hidden>
+      <header class="result-header">
+        <a class="intimate-brand" href="../index.html"><span class="intimate-mark" aria-hidden="true"></span><span class="brand-word"><span class="brand-cn">绯色星图</span><span class="brand-en">VELVET ORBIT / 18+</span></span></a>
+        <div class="result-actions">
+          <span class="age-pill"><b>18+</b> 成人向</span>
+          <button class="btn btn-ghost btn-small" type="button" id="retestBtn">重测</button>
+          <button class="btn btn-primary btn-small" type="button" id="posterBtn">保存云图</button>
+        </div>
+      </header>
+
+      <main class="result-main">
+        <section class="result-hero">
+          <div class="result-hero-head">
+            <div>
+              <span class="kicker">OBSERVATION COMPLETE / 仅供娱乐</span>
+              <h1>你的亲密偏好星图</h1>
+              <p id="resultSub">不是给你贴一个标签，而是把你这次回答里冒出来的词，铺成一张云图。</p>
+            </div>
+            <span class="hero-version" id="heroVersion">女生视角 / 看男生 · 18+ · 48 题</span>
+          </div>
+          <div class="spectrum-card" id="spectrumCard"></div>
+        </section>
+
+        <section class="tendency-section" id="tendencySection">
+          <div class="tendency-card">
+            <div class="tendency-copy">
+              <span class="level-label">LEVEL 02 / 择偶倾向</span>
+              <h2>你的择偶倾向</h2>
+              <h3 id="tendencyName">灵魂伴侣型</h3>
+              <p id="tendencyDesc"></p>
+              <div class="tendency-bars" id="tendencyBars"></div>
+            </div>
+            <div class="tendency-map-wrap" aria-hidden="true">
+              <div class="tendency-map">
+                <span class="axis-x"></span><span class="axis-y"></span>
+                <span class="tendency-dot" id="tendencyDot"></span>
+                <span class="map-label tl">更连接</span>
+                <span class="map-label tr">更独立</span>
+                <span class="map-label bl">更稳定</span>
+                <span class="map-label br">更探索</span>
+              </div>
+              <span class="map-caption">CONNECTION × ADVENTURE</span>
+            </div>
+          </div>
+          <p class="tendency-note" id="tendencyNote"></p>
+        </section>
+
+        <div class="next-guide" id="nextGuide" hidden>
+          <div><b id="nextGuideTitle"></b><p id="nextGuideText"></p></div>
+          <button class="btn btn-ghost btn-small" type="button" id="nextGuideBtn"></button>
+        </div>
+
+        <section class="level-section cloud-section">
+          <div class="level-head">
+            <div>
+              <span class="level-label">LEVEL 03 / 偏好云图</span>
+              <h2>你的偏好云图</h2>
+              <p>字号越大，表示这次回答里越靠近；颜色只是类别，不是主次排名。没有“主标签/副标签”。</p>
+            </div>
+            <span class="level-code" id="cloudCount">44 WORDS<br />SIZE = MATCH</span>
+          </div>
+          <div class="cloud-card">
+            <div class="cloud-aura"></div>
+            <div class="cloud-glow"></div>
+            <span class="cloud-ghost ghost-left">靠近</span>
+            <span class="cloud-ghost ghost-right">眼缘</span>
+            <span class="cloud-star s1"></span><span class="cloud-star s2"></span><span class="cloud-star s3"></span><span class="cloud-star s4"></span><span class="cloud-star s5"></span><span class="cloud-star s6"></span>
+            <div class="cloud-ring r1"></div>
+            <div class="cloud-ring r2"></div>
+            <div class="cloud" id="cloudWords" aria-label="偏好词云"></div>
+            <div class="cloud-legend">
+              <span class="personality"><i></i>人物内核</span><span class="feature"><i></i>外在气质</span><span class="hobby"><i></i>生活</span><span class="moe"><i></i>萌点</span><span class="relation"><i></i>感官</span><span class="scene"><i></i>ACG</span>
+            </div>
+            <p class="cloud-note">字号 = 这次回答的相近程度；颜色 = 词所属的类别。<br /><b>*</b> 为 ACG 虚构审美；所有标签默认描述成年人。不把“正太 / 萝莉”等幼态标签放进亲密偏好匹配。</p>
+          </div>
+        </section>
+
+        <div class="module-grid">
+          <section class="panel">
+            <div class="panel-head"><div><span class="level-label">WHY THESE WORDS</span><h3>为什么云里是这些词</h3><p>取贡献最大的 3 个维度，不排主次。</p></div></div>
+            <div class="reason-list" id="reasonList"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><span class="level-label">SCENES / 关系场景</span><h3>你最容易心动的几个瞬间</h3><p>不是“类型”，只是这次回答里亮起来的小场景。</p></div></div>
+            <div class="scene-list" id="sceneList"></div>
+          </section>
+        </div>
+
+        <div class="insight-grid">
+          <section class="panel">
+            <div class="panel-head"><div><span class="level-label">YOUR SPECTRUM</span><h3>12 维倾向</h3><p>越靠外 = 这次回答里越明显。没有“高分更好”。</p></div><span class="panel-code">0—100<br />NEUTRAL</span></div>
+            <div class="radar-wrap"><svg class="radar-svg" id="resultRadar"></svg></div>
+            <div class="radar-legend"><span><span class="swatch"></span>你的回答</span><span><span class="axis"></span>中性刻度</span></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><span class="level-label">JUST FOR FUN</span><h3>你就是这样的（大概）</h3><p>娱乐化解读，不是心理诊断。</p></div></div>
+            <blockquote class="copy-quote" id="copyQuote"></blockquote>
+            <div class="copy-notes" id="copyNotes"></div>
+          </section>
+        </div>
+
+        <section class="level-section combined-section" id="combinedSection" hidden>
+          <div class="level-head">
+            <div>
+              <span class="level-label">TWO VIEWS / 双视角合并</span>
+              <h2>把两次心动叠在一起</h2>
+              <p>不是“你同时是两种性别”，只是女生视角和男生视角的两次结果取平均。看看哪些词在两边都亮。</p>
+            </div>
+            <span class="level-code" id="combinedCount">30 WORDS<br />BLENDED</span>
+          </div>
+          <div class="cloud-card combined-card">
+            <div class="cloud-aura"></div>
+            <div class="cloud-glow"></div>
+            <span class="cloud-ghost ghost-left">重叠</span>
+            <span class="cloud-ghost ghost-right">共振</span>
+            <span class="cloud-star s1"></span><span class="cloud-star s2"></span><span class="cloud-star s3"></span><span class="cloud-star s4"></span><span class="cloud-star s5"></span><span class="cloud-star s6"></span>
+            <div class="cloud" id="combinedWords" aria-label="双视角合并词云"></div>
+            <div class="cloud-legend">
+              <span class="personality"><i></i>人物内核</span><span class="feature"><i></i>外在气质</span><span class="hobby"><i></i>生活</span><span class="moe"><i></i>萌点</span><span class="relation"><i></i>感官</span><span class="scene"><i></i>ACG</span>
+            </div>
+            <p class="cloud-note" id="combinedNote">两次视角的重合词；字号 = 平均匹配度。仅限娱乐，不构成身份判断。</p>
+          </div>
+        </section>
+
+        <div class="share-card">
+          <div class="share-copy"><span class="level-label">SHARE YOUR CLOUD</span><h3>把这张云图带走</h3><p>海报就是这张词云：吸引光谱 + 50 个词 + 固定免责声明。不会展示逐题答案，也不会出现露骨内容。</p><div class="share-actions"><button class="btn btn-primary btn-small" type="button" id="posterBtn2">生成云图海报</button><button class="btn btn-ghost btn-small" type="button" id="copyBtn">复制分享文案</button></div></div>
+          <div class="share-mini" aria-hidden="true"><div class="mini-bar"></div><div class="mini-title">我的<br />偏好云图</div><div class="mini-cloud" id="miniCloud"></div><div class="mini-note">仅供娱乐 · 非诊断</div></div>
+        </div>
+
+        <section class="label-notes">
+          <div class="panel-head"><div><span class="level-label">BOUNDARIES / 边界</span><h3>云图很大，边界也要清楚</h3><p>朋友间的娱乐测试；不商用、不传播，但同意和边界仍然优先。</p></div></div>
+          <div class="notes-list">
+            <div class="note-item"><b>没有“主标签”</b><p>字号只表示这次回答的相近程度，不表示你“属于”某个词，也不排主次。</p></div>
+            <div class="note-item"><b>虚构 ≠ 现实</b><p>病娇、腹黑、无口、地雷系等带 * 的词是 ACG 虚构审美；现实里，控制、跟踪、伤害不是萌点。</p></div>
+            <div class="note-item"><b>年龄边界</b><p class="warn">仅限 18+ 成人向娱乐；所有标签默认描述成年人，不涉及现实未成年人。正太 / 萝莉等幼态标签不进入亲密偏好匹配。</p></div>
+            <div class="note-item"><b>同意与边界</b><p class="warn">虚构偏好≠现实要求。“先问一句可以吗”永远比“我以为你喜欢”更重要。</p></div>
+          </div>
+          <p class="result-disclaimer" id="resultDisclaimer"></p>
+        </section>
+      </main>
+
+      <footer class="result-footer"><div class="footer-rule"><div><b>绯色星图 / VELVET ORBIT</b><br />本测试为成人向娱乐内容，不生成露骨色情描写，不涉及现实未成年人性化内容。所有计算在浏览器本地完成，不收集个人信息。<br />仅供娱乐，非诊断，非现实性癖鉴定。同意、边界与安全优先。</div><div class="footer-mono">MADE BY LUOYE<br />NODE 02 · 18+<br />NO SERVER · LOCAL ONLY</div></div></footer>
+    </section>
+
+    <!-- AGE MODAL -->
+    <div class="modal-backdrop" id="ageModal" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+      <div class="age-card">
+        <button class="modal-close" type="button" id="closeAgeModal" aria-label="关闭"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+        <span class="modal-kicker">18+ / ADULT ENTRY</span>
+        <div class="age-badge">18+</div>
+        <h2 id="ageTitle">成人向娱乐内容</h2>
+        <p>本测试涉及亲密偏好与 ACG 萌点的隐喻讨论，请先确认你已年满 18 岁，或已获得监护人同意。</p>
+        <div class="age-list">
+          <div class="age-item"><span class="num">01</span><div><b>非露骨：</b>没有色情描写，所有题目和结果使用审美化、隐喻化语言。</div></div>
+          <div class="age-item"><span class="num">02</span><div><b>非诊断：</b>结果不代表你的真实性取向、性癖、人格或心理状态。</div></div>
+          <div class="age-item"><span class="num">03</span><div><b>边界优先：</b>所有虚构偏好都不等于现实要求；同意、边界和安全优先。</div></div>
+          <div class="age-item"><span class="num">04</span><div><b>默认成年人：</b>本测试所有标签和描述均默认指向成年人，不涉及现实未成年人。</div></div>
+        </div>
+        <label class="age-check"><input type="checkbox" id="ageConfirm" /><span>我已年满 18 岁（或已获得监护人同意），并理解这是娱乐向内容，不是现实诊断或性癖鉴定。</span></label>
+        <div class="age-actions"><button class="btn btn-primary" id="ageEnterBtn" type="button" disabled>确认并进入 <span id="ageVersionLabel">男生</span></button><button class="btn" type="button" id="ageBackBtn">先不测</button></div>
+        <p class="age-small">点击进入即表示你理解以上边界。</p>
+      </div>
+    </div>
+
+    <!-- TAG MODAL -->
+    <div class="modal-backdrop" id="tagModal" role="dialog" aria-modal="true">
+      <div class="tag-modal-card"><button class="modal-close tag-modal-close" type="button" data-close="tagModal" aria-label="关闭"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button><div id="tagModalBody"></div></div>
+    </div>
+
+    <!-- POSTER MODAL -->
+    <div class="modal-backdrop" id="posterModal" role="dialog" aria-modal="true">
+      <div class="poster-modal-card"><div class="poster-modal-head"><span>SHARE CLOUD / 云图海报</span><button class="modal-close" type="button" data-close="posterModal" aria-label="关闭"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button></div><div class="poster-preview"><img id="posterImage" alt="你的偏好云图海报" /></div><div class="poster-actions"><button class="btn btn-primary btn-small" type="button" id="downloadPosterBtn">下载 PNG</button><button class="btn btn-ghost btn-small" type="button" id="sharePosterBtn">系统分享</button><button class="btn btn-ghost btn-small" type="button" id="copyPosterBtn">复制文案</button></div><p class="poster-hint">海报底部固定印有“仅供娱乐，非诊断，非现实性癖鉴定”。移动端也可以长按图片保存。</p></div>
+    </div>
+
+    <!-- CONFIRM -->
+    <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+      <div class="confirm-card"><span class="level-label">RESET</span><h2>重新开始？</h2><p>会清空这台设备上的答题记录。已经生成的海报图片不会被删除。</p><div class="confirm-actions"><button class="btn btn-primary" type="button" id="confirmResetBtn">重新开始</button><button class="btn" type="button" data-close="confirmModal">取消</button></div></div>
+    </div>
+
+    <div class="calc-screen" id="calcScreen" hidden><div class="calc-inner"><div class="calc-orbit"><div class="ring a"></div><div class="ring b"></div><div class="ring c"></div><div class="core"><b id="calcPercent">0</b><span>%</span></div></div><h2 class="calc-title">正在展开你的偏好云图</h2><p class="calc-sub" id="calcSub">把 48 次直觉，折成 6 段颜色和 12 个维度。</p><div class="calc-log"><div><span>题目计分</span><b>DONE</b></div><div><span>光谱归一化</span><b>DONE</b></div><div><span>词云布局</span><b id="calcStatus">RUN</b></div></div><div class="calc-bar"><i id="calcBar"></i></div></div></div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data/config.js"></script>
+    <script src="data/dimensions.js"></script>
+    <script src="data/questions.js"></script>
+    <script src="data/tags.js"></script>
+    <script src="assets/core.js"></script>
+    <script src="assets/poster.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
